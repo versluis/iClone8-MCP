@@ -28,6 +28,14 @@ class _RequestHandler(BaseHTTPRequestHandler):
             self.end_headers()
             self.wfile.write(json.dumps(payload).encode("utf-8"))
             return
+        if self.path == "/mcp":
+            # No server-initiated SSE stream is offered; 405 tells Streamable
+            # HTTP clients to continue with plain POST request/response.
+            self.send_response(405)
+            self.send_header("Allow", "POST, OPTIONS")
+            self._cors()
+            self.end_headers()
+            return
         self.send_response(404)
         self.end_headers()
 
@@ -40,6 +48,11 @@ class _RequestHandler(BaseHTTPRequestHandler):
             length = int(self.headers.get("Content-Length", "0"))
             body = self.rfile.read(length).decode("utf-8")
             result = self.server.mcp_handler(body)
+            if result is None:
+                self.send_response(202)
+                self._cors()
+                self.end_headers()
+                return
             self.send_response(200)
             self._cors()
             self.send_header("Content-Type", "application/json")

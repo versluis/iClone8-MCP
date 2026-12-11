@@ -21,6 +21,13 @@ class TestMCPHandler(unittest.TestCase):
     def call(self, method, params=None):
         return json.loads(self.handler(json.dumps({"jsonrpc": "2.0", "id": 1, "method": method, "params": params or {}})))
 
+    def test_notification_has_no_response(self):
+        self.assertIsNone(self.handler(json.dumps({"jsonrpc": "2.0", "method": "notifications/initialized"})))
+
+    def test_error_keeps_request_id(self):
+        response = json.loads(self.handler(json.dumps({"jsonrpc": "2.0", "id": 7, "method": "nope"})))
+        self.assertEqual(response["id"], 7)
+
     def test_initialize(self):
         self.assertEqual(self.call("initialize")["result"]["serverInfo"]["name"], "mc-iclone8-mcp")
 
