@@ -22,11 +22,35 @@ back to iClone's main thread before they run.
    ```
 
 2. Start iClone 8 and load the plugin.
-3. Open **Plugins → mc-iclone8-mcp → Open MCP server**.
-4. Select **Start**. The status must show `http://127.0.0.1:8766/mcp`.
+3. The server starts automatically. To check it, open **Plugins → iClone8-MCP → Open MCP server**;
+   the status must show `http://127.0.0.1:8766/mcp`. **Start**/**Stop** control it manually.
 
 The server deliberately binds to `127.0.0.1`: it is intended for the computer
 running iClone, not for a network connection.
+
+## Use with Claude desktop (stdio bridge)
+
+Claude desktop launches local MCP servers once, at app start, over stdio. A
+plain HTTP proxy such as `mcp-remote` exits if iClone is not listening at that
+moment. The bundled bridge (`bridge/iclone-bridge.mjs`, Node 18+, no
+dependencies) stays up instead: it answers the handshake itself, serves the tool
+list from `bridge/tools-snapshot.json` while iClone is closed, forwards every
+call once the plugin is listening, and tells the client when the tool list
+changes.
+
+Add to `claude_desktop_config.json` (Settings → Developer → Edit Config):
+
+```json
+"iclone": {
+  "command": "node",
+  "args": ["C:\\Users\\<you>\\source\\repos\\iClone8-MCP\\bridge\\iclone-bridge.mjs"]
+}
+```
+
+The plugin starts its server automatically when iClone loads it (set
+`"autostart": false` in `mcp_config.json` to turn that off). Closing the plugin
+window does not stop the server; use **Stop**. After changing tools, run
+`python bridge/make_snapshot.py` to refresh the snapshot.
 
 ## Install as a Codex MCP server
 

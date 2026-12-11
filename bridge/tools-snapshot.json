@@ -1,0 +1,1716 @@
+{
+ "tools": [
+  {
+   "name": "get_api_version",
+   "description": "Retourne la version du serveur et la cible iClone 8.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {}
+   }
+  },
+  {
+   "name": "ping_iclone",
+   "description": "Vérifie que le pont MCP répond.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {}
+   }
+  },
+  {
+   "name": "get_runtime_diagnostics",
+   "description": "Retourne les capacités RLPy réelles utiles au diagnostic, sans modifier la scène.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {}
+   }
+  },
+  {
+   "name": "list_objects",
+   "description": "Liste les objets de la scène iClone 8.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "type": {
+      "type": "string",
+      "enum": [
+       "object",
+       "avatar",
+       "prop",
+       "camera",
+       "light",
+       "particle",
+       "path"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "name": "get_selection",
+   "description": "Retourne la sélection active dans iClone.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {}
+   }
+  },
+  {
+   "name": "select_object",
+   "description": "Sélectionne un objet de la scène par son nom.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "name"
+    ]
+   }
+  },
+  {
+   "name": "set_visibility",
+   "description": "Affiche ou masque un objet à l'instant courant.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "visible": {
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "name",
+     "visible"
+    ]
+   }
+  },
+  {
+   "name": "delete_object",
+   "description": "Supprime définitivement un objet de la scène.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "name"
+    ]
+   }
+  },
+  {
+   "name": "clone_object",
+   "description": "Clone un objet de scène, avec un nouveau nom optionnel.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "new_name": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "name"
+    ]
+   }
+  },
+  {
+   "name": "link_object",
+   "description": "Lie un objet à une cible à la frame courante.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "target_name": {
+      "type": "string"
+     },
+     "alignment": {
+      "type": "string",
+      "enum": [
+       "none",
+       "position",
+       "position_and_rotation"
+      ]
+     }
+    },
+    "required": [
+     "name",
+     "target_name"
+    ]
+   }
+  },
+  {
+   "name": "unlink_object",
+   "description": "Dissocie un objet de sa cible à la frame courante.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "name"
+    ]
+   }
+  },
+  {
+   "name": "align_object",
+   "description": "Aligne un objet sur une cible selon un axe ou sa rotation.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "target_name": {
+      "type": "string"
+     },
+     "axis": {
+      "type": "string",
+      "enum": [
+       "x",
+       "y",
+       "z",
+       "rotation"
+      ]
+     },
+     "to_pivot": {
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "name",
+     "target_name"
+    ]
+   }
+  },
+  {
+   "name": "set_static",
+   "description": "Active ou désactive le statut statique d’un objet.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "static": {
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "name",
+     "static"
+    ]
+   }
+  },
+  {
+   "name": "create_primitive",
+   "description": "Crée une primitive à partir des assets officiels iClone (Box, Ball, Cone, Cylinder, Floor, Torus).",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "type": {
+      "type": "string",
+      "enum": [
+       "box",
+       "ball",
+       "cone",
+       "cylinder",
+       "floor",
+       "torus"
+      ]
+     },
+     "name": {
+      "type": "string"
+     },
+     "position": {
+      "type": "object"
+     },
+     "scale": {
+      "type": "object"
+     }
+    }
+   }
+  },
+  {
+   "name": "save_project",
+   "description": "Sauvegarde le projet iClone actuel.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "path": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  {
+   "name": "import_asset",
+   "description": "Importe un fichier pris en charge par iClone (.iProp, .iAvatar, .fbx, etc.).",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "path": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "path"
+    ]
+   }
+  },
+  {
+   "name": "get_project_info",
+   "description": "Retourne les informations du projet courant.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {}
+   }
+  },
+  {
+   "name": "load_motion",
+   "description": "Charge un fichier de motion iClone sur un avatar ou prop à une frame donnée.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "path": {
+      "type": "string"
+     },
+     "start_frame": {
+      "type": "integer",
+      "minimum": 0
+     }
+    },
+    "required": [
+     "name",
+     "path"
+    ]
+   }
+  },
+  {
+   "name": "preload_motion",
+   "description": "Précharge un fichier de motion pour accélérer son application ultérieure à un avatar ou prop.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "path": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "name",
+     "path"
+    ]
+   }
+  },
+  {
+   "name": "load_substance_painter_textures",
+   "description": "Charge sur un objet les textures exportées depuis Substance Painter, depuis un dossier local.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "path": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "name",
+     "path"
+    ]
+   }
+  },
+  {
+   "name": "export_fbx",
+   "description": "Exporte un seul objet en FBX avec les réglages iClone documentés.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "path": {
+      "type": "string"
+     },
+     "include_motion_path": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "path"
+    ]
+   }
+  },
+  {
+   "name": "export_obj",
+   "description": "Exporte un objet en OBJ (API expérimentale, documentée principalement pour Character Creator 3).",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "path": {
+      "type": "string"
+     },
+     "option": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "path"
+    ]
+   }
+  },
+  {
+   "name": "export_glb",
+   "description": "Exporte un objet en GLB via RExportGlbSetting (API expérimentale).",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "path": {
+      "type": "string"
+     },
+     "option": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "path"
+    ]
+   }
+  },
+  {
+   "name": "load_object",
+   "description": "Charge un objet iClone et retourne l'objet créé (API expérimentale).",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "path": {
+      "type": "string"
+     },
+     "record_step": {
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "path"
+    ]
+   }
+  },
+  {
+   "name": "load_alembic",
+   "description": "Charge une animation Alembic sur l'objet sélectionné (API expérimentale).",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "path": {
+      "type": "string"
+     },
+     "up_axis": {
+      "type": "string",
+      "enum": [
+       "ECoordinateAxis_X",
+       "ECoordinateAxis_NegativeX",
+       "ECoordinateAxis_Y",
+       "ECoordinateAxis_NegativeY",
+       "ECoordinateAxis_Z",
+       "ECoordinateAxis_NegativeZ"
+      ]
+     }
+    },
+    "required": [
+     "path"
+    ]
+   }
+  },
+  {
+   "name": "save_thumbnail",
+   "description": "Extrait la miniature d'un fichier iClone vers une image.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "source": {
+      "type": "string"
+     },
+     "destination": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "source",
+     "destination"
+    ]
+   }
+  },
+  {
+   "name": "get_transform",
+   "description": "Retourne position et échelle d'un objet.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "name"
+    ]
+   }
+  },
+  {
+   "name": "get_object_bounds",
+   "description": "Retourne les bornes monde min/centre/max d'un objet selon RLPy.RIObject.GetBounds.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "name"
+    ]
+   }
+  },
+  {
+   "name": "set_transform",
+   "description": "Déplace, redimensionne et oriente un objet. rotation_degrees utilise des degrés.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "position": {
+      "type": "object"
+     },
+     "scale": {
+      "type": "object"
+     },
+     "rotation_degrees": {
+      "type": "object"
+     }
+    },
+    "required": [
+     "name"
+    ]
+   }
+  },
+  {
+   "name": "delete_transform_key",
+   "description": "Supprime une clé de transformation à une frame précise.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "frame": {
+      "type": "integer",
+      "minimum": 0
+     }
+    },
+    "required": [
+     "name",
+     "frame"
+    ]
+   }
+  },
+  {
+   "name": "move_transform_key",
+   "description": "Déplace une clé de transformation d’un décalage exprimé en frames.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "frame": {
+      "type": "integer",
+      "minimum": 0
+     },
+     "offset_frames": {
+      "type": "integer"
+     }
+    },
+    "required": [
+     "name",
+     "frame",
+     "offset_frames"
+    ]
+   }
+  },
+  {
+   "name": "set_transform_key_transition",
+   "description": "Applique une interpolation à une clé de transformation.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "frame": {
+      "type": "integer",
+      "minimum": 0
+     },
+     "transition": {
+      "type": "string",
+      "enum": [
+       "linear",
+       "step",
+       "ease_in",
+       "ease_out",
+       "ease_in_out"
+      ]
+     },
+     "strength": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+     }
+    },
+    "required": [
+     "name",
+     "frame"
+    ]
+   }
+  },
+  {
+   "name": "clear_transform_keys",
+   "description": "Supprime toutes les clés de transformation d’un objet. Action destructive.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "confirm": {
+      "type": "string",
+      "enum": [
+       "DELETE_TRANSFORM_KEYS"
+      ]
+     }
+    },
+    "required": [
+     "name",
+     "confirm"
+    ]
+   }
+  },
+  {
+   "name": "list_paths",
+   "description": "Liste les paths iClone 8 présents dans la scène.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {}
+   }
+  },
+  {
+   "name": "get_path_info",
+   "description": "Inspecte le path lié, les contrôles et les bornes d’un objet.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "frame": {
+      "type": "integer",
+      "minimum": 0
+     }
+    },
+    "required": [
+     "name"
+    ]
+   }
+  },
+  {
+   "name": "follow_path",
+   "description": "Attache un objet existant à un path iClone à une frame donnée.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "path_name": {
+      "type": "string"
+     },
+     "frame": {
+      "type": "integer",
+      "minimum": 0
+     }
+    },
+    "required": [
+     "name",
+     "path_name"
+    ]
+   }
+  },
+  {
+   "name": "release_path",
+   "description": "Libère un objet de son path iClone.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "frame": {
+      "type": "integer",
+      "minimum": 0
+     }
+    },
+    "required": [
+     "name"
+    ]
+   }
+  },
+  {
+   "name": "set_path_position",
+   "description": "Règle la position normalisée d’un objet sur son path entre 0 et 1.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "position": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     },
+     "frame": {
+      "type": "integer",
+      "minimum": 0
+     }
+    },
+    "required": [
+     "name",
+     "position"
+    ]
+   }
+  },
+  {
+   "name": "set_path_offset",
+   "description": "Règle le décalage position/rotation d’un objet attaché à un path.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "position": {
+      "type": "object"
+     },
+     "rotation_degrees": {
+      "type": "object"
+     },
+     "frame": {
+      "type": "integer",
+      "minimum": 0
+     }
+    },
+    "required": [
+     "name"
+    ]
+   }
+  },
+  {
+   "name": "clear_path_keys",
+   "description": "Supprime les clés PathPosition et PathOffset d’un objet. Action destructive.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "confirm": {
+      "type": "string",
+      "enum": [
+       "DELETE_PATH_KEYS"
+      ]
+     }
+    },
+    "required": [
+     "name",
+     "confirm"
+    ]
+   }
+  },
+  {
+   "name": "get_materials",
+   "description": "Liste les matériaux et leurs couleurs diffuses.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "name"
+    ]
+   }
+  },
+  {
+   "name": "set_material_color",
+   "description": "Applique une couleur diffuse RGB (valeurs 0 à 1). Par défaut, masque la texture diffuse afin que la couleur soit visible.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "material_index": {
+      "type": "integer"
+     },
+     "color": {
+      "type": "object",
+      "properties": {
+       "r": {
+        "type": "number"
+       },
+       "g": {
+        "type": "number"
+       },
+       "b": {
+        "type": "number"
+       }
+      }
+     },
+     "override_diffuse_texture": {
+      "type": "boolean",
+      "description": "Masquer la texture diffuse (défaut : true)"
+     }
+    },
+    "required": [
+     "name",
+     "color"
+    ]
+   }
+  },
+  {
+   "name": "set_material_texture",
+   "description": "Charge une image locale dans un canal de matériau iClone (diffuse, metallic, specular, glow, opacity, bump, reflection ou ambient_occlusion).",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "material_index": {
+      "type": "integer"
+     },
+     "channel": {
+      "type": "string"
+     },
+     "texture_path": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "name",
+     "texture_path"
+    ]
+   }
+  },
+  {
+   "name": "set_material_value",
+   "description": "Règle une valeur de matériau animable au temps courant : opacity, glossiness ou self_illumination (0 à 1).",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "material_index": {
+      "type": "integer"
+     },
+     "property": {
+      "type": "string"
+     },
+     "value": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     }
+    },
+    "required": [
+     "name",
+     "property",
+     "value"
+    ]
+   }
+  },
+  {
+   "name": "set_material_color_channel",
+   "description": "Règle une couleur ambient, diffuse ou specular.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "material_index": {
+      "type": "integer"
+     },
+     "channel": {
+      "type": "string",
+      "enum": [
+       "ambient",
+       "diffuse",
+       "specular"
+      ]
+     },
+     "color": {
+      "type": "object"
+     }
+    },
+    "required": [
+     "name",
+     "channel",
+     "color"
+    ]
+   }
+  },
+  {
+   "name": "set_texture_weight",
+   "description": "Règle le poids d’une texture de matériau entre 0 et 1.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "material_index": {
+      "type": "integer"
+     },
+     "channel": {
+      "type": "string"
+     },
+     "weight": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     }
+    },
+    "required": [
+     "name",
+     "weight"
+    ]
+   }
+  },
+  {
+   "name": "set_uv_data",
+   "description": "Anime offset, tiling et rotation UV d’un canal de texture.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "material_index": {
+      "type": "integer"
+     },
+     "channel": {
+      "type": "string"
+     },
+     "offset": {
+      "type": "object"
+     },
+     "tile": {
+      "type": "object"
+     },
+     "rotate_degrees": {
+      "type": "number"
+     }
+    },
+    "required": [
+     "name"
+    ]
+   }
+  },
+  {
+   "name": "load_video_texture",
+   "description": "Charge une vidéo dans un canal de texture et peut régler son volume.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "material_index": {
+      "type": "integer"
+     },
+     "channel": {
+      "type": "string"
+     },
+     "video_path": {
+      "type": "string"
+     },
+     "volume": {
+      "type": "number"
+     },
+     "mute": {
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "name",
+     "video_path"
+    ]
+   }
+  },
+  {
+   "name": "set_material_attribute",
+   "description": "Règle un attribut de tessellation documenté par RIMaterialComponent.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "material_index": {
+      "type": "integer"
+     },
+     "attribute": {
+      "type": "string",
+      "enum": [
+       "TessellationLevel",
+       "TessellationMultiplier",
+       "TessellationThreshold"
+      ]
+     },
+     "value": {
+      "type": "number"
+     }
+    },
+    "required": [
+     "name",
+     "attribute",
+     "value"
+    ]
+   }
+  },
+  {
+   "name": "get_render_settings",
+   "description": "Lit les dimensions des paramètres de rendu actuels d'iClone.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {}
+   }
+  },
+  {
+   "name": "render_video",
+   "description": "Lance le rendu vidéo avec les réglages actuels du projet iClone. Requiert une confirmation explicite.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "confirm": {
+      "type": "string",
+      "description": "Valeur exacte : RENDER_VIDEO_WITH_CURRENT_SETTINGS"
+     }
+    },
+    "required": [
+     "confirm"
+    ]
+   }
+  },
+  {
+   "name": "get_timeline",
+   "description": "Retourne FPS, lecture et bornes de la timeline.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {}
+   }
+  },
+  {
+   "name": "set_timeline",
+   "description": "Place la tête de lecture par frame ou millisecondes.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "frame": {
+      "type": "integer"
+     },
+     "milliseconds": {
+      "type": "integer"
+     }
+    }
+   }
+  },
+  {
+   "name": "play_timeline",
+   "description": "Lance la lecture de la timeline.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "start_frame": {
+      "type": "integer"
+     },
+     "end_frame": {
+      "type": "integer"
+     }
+    }
+   }
+  },
+  {
+   "name": "pause_timeline",
+   "description": "Met la timeline en pause.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {}
+   }
+  },
+  {
+   "name": "stop_timeline",
+   "description": "Arrête la timeline.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {}
+   }
+  },
+  {
+   "name": "clear_scene_animations",
+   "description": "Supprime toutes les animations des objets pris en charge dans la scène. Action destructive.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "confirm": {
+      "type": "string",
+      "enum": [
+       "DELETE_ALL_SCENE_ANIMATIONS"
+      ]
+     }
+    },
+    "required": [
+     "confirm"
+    ]
+   }
+  },
+  {
+   "name": "get_camera",
+   "description": "Lit les paramètres de la caméra active ou nommée.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  {
+   "name": "get_camera_capabilities",
+   "description": "Diagnostique les capacités d’une caméra iClone 8 avant de l’animer.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  {
+   "name": "set_camera",
+   "description": "Modifie focale et plans de clipping d'une caméra.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "focal_length": {
+      "type": "number"
+     },
+     "near_clipping_plane": {
+      "type": "number"
+     },
+     "far_clipping_plane": {
+      "type": "number"
+     }
+    }
+   }
+  },
+  {
+   "name": "set_camera_transform",
+   "description": "Anime la position et la rotation d’une vraie caméra de scène.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "position": {
+      "type": "object"
+     },
+     "rotation_degrees": {
+      "type": "object"
+     }
+    },
+    "required": [
+     "name"
+    ]
+   }
+  },
+  {
+   "name": "set_camera_focal_key",
+   "description": "Pose une clé de focale à la frame courante.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "focal_length": {
+      "type": "number"
+     }
+    },
+    "required": [
+     "focal_length"
+    ]
+   }
+  },
+  {
+   "name": "set_camera_dof",
+   "description": "Pose une clé de profondeur de champ avec focus et portée.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "enabled": {
+      "type": "boolean"
+     },
+     "focus": {
+      "type": "number"
+     },
+     "range": {
+      "type": "number"
+     },
+     "strength": {
+      "type": "number"
+     }
+    },
+    "required": []
+   }
+  },
+  {
+   "name": "remove_camera_dof_keys",
+   "description": "Supprime toutes les clés de profondeur de champ de la caméra.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  {
+   "name": "remove_camera_focal_keys",
+   "description": "Supprime toutes les clés de focale de la caméra.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  {
+   "name": "set_current_camera",
+   "description": "Active une caméra de scène pour le viewport et le rendu.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "name"
+    ]
+   }
+  },
+  {
+   "name": "set_camera_look_at",
+   "description": "Oriente une caméra vers un objet à la frame courante en créant des clés de rotation.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "target_name": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "target_name"
+    ]
+   }
+  },
+  {
+   "name": "get_light",
+   "description": "Lit les propriétés de base et avancées d'une lumière iClone 8.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  {
+   "name": "set_light",
+   "description": "Modifie les propriétés de base et avancées des lumières iClone 8.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "active": {
+      "type": "boolean"
+     },
+     "multiplier": {
+      "type": "number"
+     },
+     "color": {
+      "type": "object"
+     },
+     "range": {
+      "type": "number"
+     },
+     "inverse_square": {
+      "type": "boolean"
+     },
+     "cast_shadow": {
+      "type": "boolean"
+     },
+     "rectangle_shape": {
+      "type": "boolean"
+     },
+     "tube_shape": {
+      "type": "boolean"
+     },
+     "tube_length": {
+      "type": "number"
+     },
+     "tube_radius": {
+      "type": "number"
+     },
+     "tube_soft_radius": {
+      "type": "number"
+     },
+     "rect_width": {
+      "type": "number"
+     },
+     "rect_height": {
+      "type": "number"
+     },
+     "spot_angle": {
+      "type": "number"
+     },
+     "spot_falloff": {
+      "type": "number"
+     },
+     "spot_attenuation": {
+      "type": "number"
+     },
+     "transmission": {
+      "type": "boolean"
+     },
+     "shadow_strength": {
+      "type": "number"
+     },
+     "ies_path": {
+      "type": "string"
+     },
+     "rect_texture_path": {
+      "type": "string"
+     },
+     "clear_rect_texture": {
+      "type": "boolean"
+     }
+    }
+   }
+  },
+  {
+   "name": "get_avatar_info",
+   "description": "Retourne les informations essentielles d’un avatar : squelette, clips et meshes.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "avatar_name": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  {
+   "name": "get_avatar_capabilities",
+   "description": "Indique les composants réellement disponibles sur l’avatar : squelette, face, visème, morph, matériau, HIK et physique.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "avatar_name": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  {
+   "name": "get_skin_bones",
+   "description": "Liste les os de skin d’un avatar iClone 8. Les anciens motion bones d’iClone 7 ne sont pas utilisés.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "avatar_name": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  {
+   "name": "get_animation_clips",
+   "description": "Liste les clips d’animation de l’avatar et leurs paramètres de lecture.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "avatar_name": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  {
+   "name": "set_clip_speed",
+   "description": "Change la vitesse d’un clip d’animation existant.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "avatar_name": {
+      "type": "string"
+     },
+     "clip_index": {
+      "type": "integer",
+      "minimum": 0
+     },
+     "speed": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     }
+    },
+    "required": [
+     "clip_index",
+     "speed"
+    ]
+   }
+  },
+  {
+   "name": "set_clip_loop_count",
+   "description": "Règle le nombre de boucles d’un clip d’animation existant (0 ou plus).",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "avatar_name": {
+      "type": "string"
+     },
+     "clip_index": {
+      "type": "integer",
+      "minimum": 0
+     },
+     "loop_count": {
+      "type": "integer",
+      "minimum": 0
+     }
+    },
+    "required": [
+     "clip_index",
+     "loop_count"
+    ]
+   }
+  },
+  {
+   "name": "get_face_info",
+   "description": "Inspecte les expressions et réglages faciaux disponibles sur un avatar.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "avatar_name": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  {
+   "name": "set_auto_blink",
+   "description": "Configure le mode d’auto-clignement documenté par iClone.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "avatar_name": {
+      "type": "string"
+     },
+     "name": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "name"
+    ]
+   }
+  },
+  {
+   "name": "set_face_expressiveness",
+   "description": "Ajoute une clé d’expressivité faciale entre 0 et 100.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "avatar_name": {
+      "type": "string"
+     },
+     "weight": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+     }
+    },
+    "required": [
+     "weight"
+    ]
+   }
+  },
+  {
+   "name": "add_expression_keys",
+   "description": "Ajoute des clés d’expressions faciales avec leurs intensités.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "avatar_name": {
+      "type": "string"
+     },
+     "expressions": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "strengths": {
+      "type": "array",
+      "items": {
+       "type": "number"
+      }
+     },
+     "interval_ms": {
+      "type": "integer",
+      "minimum": 0
+     }
+    },
+    "required": [
+     "expressions",
+     "strengths"
+    ]
+   }
+  },
+  {
+   "name": "get_viseme_info",
+   "description": "Inspecte les visèmes, clips et morph weights disponibles sur un avatar.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "avatar_name": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  {
+   "name": "add_viseme_key",
+   "description": "Ajoute une clé visème à la frame courante avec l’identifiant RLPy documenté.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "avatar_name": {
+      "type": "string"
+     },
+     "viseme_id": {
+      "type": "integer"
+     },
+     "expressiveness": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+     }
+    },
+    "required": [
+     "viseme_id"
+    ]
+   }
+  },
+  {
+   "name": "load_vocal",
+   "description": "Charge un fichier audio et crée un clip de visèmes sur un avatar.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "avatar_name": {
+      "type": "string"
+     },
+     "audio_path": {
+      "type": "string"
+     },
+     "clip_name": {
+      "type": "string"
+     },
+     "start_frame": {
+      "type": "integer",
+      "minimum": 0
+     }
+    },
+    "required": [
+     "audio_path"
+    ]
+   }
+  },
+  {
+   "name": "list_morphs",
+   "description": "Liste les morphs disponibles, classés par mesh.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string",
+      "description": "Objet prop ou avatar (par défaut : premier objet sélectionné)."
+     }
+    }
+   }
+  },
+  {
+   "name": "get_morph_weight",
+   "description": "Lit le poids du morph à l’instant courant.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string",
+      "description": "Objet prop ou avatar (par défaut : premier objet sélectionné)."
+     },
+     "mesh": {
+      "type": "string"
+     },
+     "morph": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "mesh",
+     "morph"
+    ]
+   }
+  },
+  {
+   "name": "set_morph_weight",
+   "description": "Pose une clé de poids de morph à l’instant courant.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string",
+      "description": "Objet prop ou avatar (par défaut : premier objet sélectionné)."
+     },
+     "mesh": {
+      "type": "string"
+     },
+     "morph": {
+      "type": "string"
+     },
+     "weight": {
+      "type": "number"
+     }
+    },
+    "required": [
+     "mesh",
+     "morph",
+     "weight"
+    ]
+   }
+  },
+  {
+   "name": "get_mocap_status",
+   "description": "Vérifie si le gestionnaire de motion capture d’iClone est disponible et en cours d’exécution.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {}
+   }
+  },
+  {
+   "name": "get_network_capabilities",
+   "description": "Diagnostique la disponibilité des clients TCP et UDP natifs d’iClone 8, sans ouvrir de connexion.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {}
+   }
+  },
+  {
+   "name": "get_application_info",
+   "description": "Retourne les informations de version et de chemins de l'installation iClone 8.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {}
+   }
+  },
+  {
+   "name": "list_content_folders",
+   "description": "Liste les sous-dossiers de contenu iClone depuis le Smart Content Manager API.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "parent": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  {
+   "name": "list_content_files",
+   "description": "Liste les fichiers de contenu iClone depuis le Smart Content Manager API.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "parent": {
+      "type": "string"
+     }
+    }
+   }
+  }
+ ]
+}
