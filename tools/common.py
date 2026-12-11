@@ -1,3 +1,5 @@
+import math
+
 import RLPy
 
 
@@ -38,3 +40,22 @@ def rl_string(value):
         except Exception:
             pass
     return str(value)
+
+
+def euler_to_quaternion(degrees):
+    """XYZ Euler angles in degrees -> RQuaternion.
+
+    RMatrix3.FromEulerAngle fills the matrix in place; its return value is not
+    the RMatrix3 that RQuaternion.FromRotationMatrix expects.
+    """
+    degrees = degrees or {}
+    matrix = RLPy.RMatrix3()
+    matrix.FromEulerAngle(
+        RLPy.EEulerOrder_XYZ,
+        math.radians(degrees.get("x", 0)),
+        math.radians(degrees.get("y", 0)),
+        math.radians(degrees.get("z", 0)),
+    )
+    quaternion = RLPy.RQuaternion()
+    quaternion.FromRotationMatrix(matrix)
+    return quaternion

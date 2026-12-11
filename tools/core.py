@@ -2,7 +2,7 @@ import RLPy
 
 
 def _api_version(_args):
-    return {"server": "mc-iclone8-mcp", "api": "iClone 8 RLPy", "python": "3.8+"}
+    return {"server": "jays-iclone-mcp", "version": "0.2.0", "api": "iClone 8 RLPy", "python": "3.8+"}
 
 
 def _ping(_args):

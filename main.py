@@ -33,27 +33,22 @@ def _config():
 def _tool_registry():
     # Reload tool modules when the server starts. iClone keeps Python modules in
     # memory after a stop/start cycle, while a developer may have updated them
-    # on disk. This makes the Start button load the current plugin code.
-    from tools import avatar, camera, core, diagnostics, facial, lights, materials, mocap, morphs, objects, path, project, render, scene, timeline, transform
-    for module in (objects, core, scene, project, transform, path, materials, render, timeline, camera, lights, avatar, facial, morphs, mocap, diagnostics):
-        importlib.reload(module)
-    tools = {}
-    core.register(tools)
-    scene.register(tools)
-    project.register(tools)
-    transform.register(tools)
-    path.register(tools)
-    materials.register(tools)
-    render.register(tools)
-    timeline.register(tools)
-    camera.register(tools)
-    lights.register(tools)
-    avatar.register(tools)
-    facial.register(tools)
-    morphs.register(tools)
-    mocap.register(tools)
-    diagnostics.register(tools)
-    return tools
+    # on disk. Modules are discovered from the tools folder, so a new tools/*.py
+    # with a register() function only needs Stop -> Start, not an iClone restart.
+    import pkgutil
+    import tools
+    importlib.reload(tools)
+    names = sorted(info.name for info in pkgutil.iter_modules(tools.__path__))
+    # Shared helpers first, so modules that import from them pick up changes.
+    names.sort(key=lambda name: (name not in ("common", "objects"), name))
+    registry = {}
+    for name in names:
+        module = importlib.import_module("tools." + name)
+        module = importlib.reload(module)
+        register = getattr(module, "register", None)
+        if callable(register):
+            register(registry)
+    return registry
 
 
 def start_server():
@@ -104,12 +99,12 @@ if _ICLONE_AVAILABLE:
 def show_dialog():
     global _dialog
     if not _ICLONE_AVAILABLE:
-        raise RuntimeError("iClone8-MCP must be loaded inside iClone 8")
+        raise RuntimeError("Jay's iClone MCP must be loaded inside iClone 8")
     if _dialog is not None:
         _dialog.Show()
         return
     _dialog = RLPy.RUi.CreateRDialog()
-    _dialog.SetWindowTitle("iClone8-MCP")
+    _dialog.SetWindowTitle("Jay's iClone MCP")
     callback = DialogCallback()
     _callbacks.append(callback)
     _dialog.RegisterEventCallback(callback)
@@ -140,22 +135,22 @@ def show_dialog():
 
 def initialize_plugin():
     if not _ICLONE_AVAILABLE:
-        raise RuntimeError("iClone8-MCP must be loaded inside iClone 8")
+        raise RuntimeError("Jay's iClone MCP must be loaded inside iClone 8")
     main_window = wrapInstance(int(RLPy.RUi.GetMainWindow()), QtWidgets.QMainWindow)
-    menu = main_window.menuBar().findChild(QtWidgets.QMenu, "mc_iclone8_mcp_menu")
+    menu = main_window.menuBar().findChild(QtWidgets.QMenu, "jays_iclone_mcp_menu")
     if menu is None:
-        menu = wrapInstance(int(RLPy.RUi.AddMenu("iClone8-MCP", RLPy.EMenu_Plugins)), QtWidgets.QMenu)
-        menu.setObjectName("mc_iclone8_mcp_menu")
+        menu = wrapInstance(int(RLPy.RUi.AddMenu("Jay's iClone MCP", RLPy.EMenu_Plugins)), QtWidgets.QMenu)
+        menu.setObjectName("jays_iclone_mcp_menu")
     action = menu.addAction("Open MCP server")
     action.triggered.connect(show_dialog)
     if _config().get("plugin", {}).get("autostart", True):
         try:
-            print("iClone8-MCP: listening on " + start_server())
+            print("Jay's iClone MCP: listening on " + start_server())
         except Exception as error:
-            print("iClone8-MCP: autostart failed - %s" % error)
+            print("Jay's iClone MCP: autostart failed - %s" % error)
 
 
 def run_script():
     if not _ICLONE_AVAILABLE:
-        raise RuntimeError("iClone8-MCP must be loaded inside iClone 8")
+        raise RuntimeError("Jay's iClone MCP must be loaded inside iClone 8")
     initialize_plugin()

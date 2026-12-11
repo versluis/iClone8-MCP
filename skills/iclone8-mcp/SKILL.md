@@ -1,6 +1,6 @@
 ---
 name: iclone8-mcp
-description: Expert workflow for controlling iClone 8 through the mc-iclone8-mcp Streamable HTTP server. Use when an agent must create or inspect scenes, props, avatars, materials, lights, cameras, animations, morphs, motions, imports, exports, or renders in iClone 8, or when it must turn a natural-language 3D request into a safe, verifiable MCP tool sequence.
+description: Expert workflow for controlling iClone 8 through the jays-iclone-mcp Streamable HTTP server. Use when an agent must create or inspect scenes, props, avatars, materials, lights, cameras, animations, morphs, motions, imports, exports, or renders in iClone 8, or when it must turn a natural-language 3D request into a safe, verifiable MCP tool sequence.
 ---
 
 # iClone 8 MCP expert
@@ -144,7 +144,7 @@ If information is missing, infer only harmless defaults and state them. Ask for 
 ## Example prompt format
 
 ```text
-Using mc-iclone8-mcp, create a small red sphere named Orbit_Sphere and a cube named Center_Cube.
+Using jays-iclone-mcp, create a small red sphere named Orbit_Sphere and a cube named Center_Cube.
 Place the cube at (0, 0, 0), the sphere at (300, 0, 100), and animate the sphere on a vertical ellipse
 from frame 0 to 1799 for three complete revolutions. Use the real camera Camera1, keep the sphere in
 frame with smooth camera motion, activate Camera1, verify representative frames, and do not render yet.

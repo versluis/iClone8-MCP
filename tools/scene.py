@@ -1,5 +1,5 @@
 import RLPy
-from tools.objects import find_by_name
+from tools.objects import find_all_objects, find_by_name, type_name
 from tools.common import rl_string
 
 
@@ -18,14 +18,15 @@ if hasattr(RLPy, "EObjectType_Path"):
 def _object_summary(obj):
     transform = obj.LocalTransform()
     position = transform.T()
-    return {"id": obj.GetID(), "name": obj.GetName(), "type": rl_string(obj.GetType()), "position": {"x": position.x, "y": position.y, "z": position.z}}
+    return {"id": obj.GetID(), "name": obj.GetName(), "type": type_name(obj), "position": {"x": position.x, "y": position.y, "z": position.z}}
 
 
 def list_objects(args):
     object_type = args.get("type", "object").lower()
     if object_type not in _TYPES:
         raise ValueError("Unsupported object type: %s" % object_type)
-    return {"objects": [_object_summary(obj) for obj in RLPy.RScene.FindObjects(_TYPES[object_type])]}
+    objects = find_all_objects() if object_type == "object" else RLPy.RScene.FindObjects(_TYPES[object_type])
+    return {"objects": [_object_summary(obj) for obj in objects]}
 
 
 def get_selection(_args):

@@ -1,4 +1,4 @@
-# Configure agents with mc-iclone8-mcp
+# Configure agents with jays-iclone-mcp
 
 Start the server in iClone 8 before connecting an agent:
 
@@ -12,14 +12,14 @@ installation as `stdio`, `sse`, or a remote URL.
 ## Codex
 
 ```powershell
-codex mcp add mc-iclone8-mcp --url http://127.0.0.1:8766/mcp
+codex mcp add jays-iclone-mcp --url http://127.0.0.1:8766/mcp
 codex mcp list
 ```
 
 Equivalent `%USERPROFILE%\.codex\config.toml` entry:
 
 ```toml
-[mcp_servers.mc-iclone8-mcp]
+[mcp_servers.jays-iclone-mcp]
 url = "http://127.0.0.1:8766/mcp"
 startup_timeout_sec = 15
 tool_timeout_sec = 60
@@ -28,7 +28,7 @@ tool_timeout_sec = 60
 ## Claude Code
 
 ```powershell
-claude mcp add --transport http mc-iclone8-mcp http://127.0.0.1:8766/mcp --scope user
+claude mcp add --transport http jays-iclone-mcp http://127.0.0.1:8766/mcp --scope user
 claude mcp list
 ```
 
@@ -44,7 +44,7 @@ Pi agent `mcp.json`, use this HTTP entry:
 ```json
 {
   "mcpServers": {
-    "mc-iclone8-mcp": {
+    "jays-iclone-mcp": {
       "type": "streamable-http",
       "url": "http://127.0.0.1:8766/mcp"
     }
@@ -63,7 +63,7 @@ client is available, use this equivalent entry:
 ```json
 {
   "mcpServers": {
-    "mc-iclone8-mcp": {
+    "jays-iclone-mcp": {
       "type": "streamable-http",
       "url": "http://127.0.0.1:8766/mcp"
     }
@@ -82,7 +82,7 @@ Create `.vscode/mcp.json` in the workspace:
 ```json
 {
   "servers": {
-    "mc-iclone8-mcp": {
+    "jays-iclone-mcp": {
       "type": "http",
       "url": "http://127.0.0.1:8766/mcp"
     }
@@ -99,7 +99,7 @@ If the client supports Streamable HTTP, use this equivalent entry:
 
 ```json
 {
-  "name": "mc-iclone8-mcp",
+  "name": "jays-iclone-mcp",
   "type": "streamable-http",
   "url": "http://127.0.0.1:8766/mcp"
 }
@@ -129,7 +129,7 @@ animations, cameras, materials, avatars, and rendering.
 
 After starting the iClone server, ask the agent:
 
-> Use mc-iclone8-mcp. Check the connection, list the available tools, and list
+> Use jays-iclone-mcp. Check the connection, list the available tools, and list
 > the scene objects without changing anything.
 
 The agent should start with `ping_iclone` or `get_api_version` and must not

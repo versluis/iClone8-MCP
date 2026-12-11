@@ -1,4 +1,4 @@
-# Configurer les agents avec mc-iclone8-mcp
+# Configurer les agents avec jays-iclone-mcp
 
 Démarrer le serveur dans iClone 8 avant de connecter un agent :
 
@@ -12,14 +12,14 @@ Le serveur utilise MCP Streamable HTTP. Il ne faut pas le configurer en
 ## Codex
 
 ```powershell
-codex mcp add mc-iclone8-mcp --url http://127.0.0.1:8766/mcp
+codex mcp add jays-iclone-mcp --url http://127.0.0.1:8766/mcp
 codex mcp list
 ```
 
 ## Claude Code
 
 ```powershell
-claude mcp add --transport http mc-iclone8-mcp http://127.0.0.1:8766/mcp --scope user
+claude mcp add --transport http jays-iclone-mcp http://127.0.0.1:8766/mcp --scope user
 claude mcp list
 ```
 
@@ -32,7 +32,7 @@ Dans le fichier MCP de Pi (`mcp.json` ou celui fourni par l’extension MCP) :
 ```json
 {
   "mcpServers": {
-    "mc-iclone8-mcp": {
+    "jays-iclone-mcp": {
       "type": "streamable-http",
       "url": "http://127.0.0.1:8766/mcp"
     }
@@ -49,7 +49,7 @@ apparaissent dans la liste de Pi.
 ```json
 {
   "mcpServers": {
-    "mc-iclone8-mcp": {
+    "jays-iclone-mcp": {
       "type": "streamable-http",
       "url": "http://127.0.0.1:8766/mcp"
     }
@@ -68,7 +68,7 @@ Créer `.vscode/mcp.json` dans le projet :
 ```json
 {
   "servers": {
-    "mc-iclone8-mcp": {
+    "jays-iclone-mcp": {
       "type": "http",
       "url": "http://127.0.0.1:8766/mcp"
     }
@@ -85,7 +85,7 @@ Si le client accepte MCP Streamable HTTP, utiliser :
 
 ```json
 {
-  "name": "mc-iclone8-mcp",
+  "name": "jays-iclone-mcp",
   "type": "streamable-http",
   "url": "http://127.0.0.1:8766/mcp"
 }
@@ -113,7 +113,7 @@ vérification des résultats et la formulation des prompts iClone 8.
 
 Après le démarrage du serveur, demander à l’agent :
 
-> Utilise mc-iclone8-mcp. Vérifie la connexion, liste les outils disponibles et liste les objets de la scène sans rien modifier.
+> Utilise jays-iclone-mcp. Vérifie la connexion, liste les outils disponibles et liste les objets de la scène sans rien modifier.
 
 L’agent doit commencer par `ping_iclone` ou `get_api_version` et ne doit créer,
 supprimer ou animer aucun objet pour ce test.

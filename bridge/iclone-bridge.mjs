@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// stdio <-> HTTP bridge for the iClone8-MCP plugin.
+// stdio <-> HTTP bridge for the Jay's iClone MCP plugin.
 //
 // Claude desktop (and other stdio-only MCP clients) launch this once at
 // startup. Unlike a plain HTTP proxy, it stays up when iClone is not running:
@@ -23,7 +23,7 @@ const URL_HEALTH = URL_MCP.replace(/\/mcp\/?$/, "/health");
 const HERE = dirname(fileURLToPath(import.meta.url));
 const CALL_TIMEOUT_MS = 125_000; // plugin's main-thread dispatch times out at 120 s
 const POLL_MS = 5_000;
-const SERVER_NAME = process.env.ICLONE_BRIDGE_NAME || "iclone8-mcp-bridge";
+const SERVER_NAME = process.env.ICLONE_BRIDGE_NAME || "jays-iclone-mcp";
 const APP_NAME = process.env.ICLONE_APP_NAME || "iClone";
 
 const log = (...args) => console.error(`[${SERVER_NAME}]`, ...args);
@@ -37,7 +37,7 @@ try {
 
 const offlineText =
   `The ${APP_NAME} MCP server is not reachable at ${URL_MCP}. ` +
-  `Open ${APP_NAME}, then use the plugin menu (Plugins > iClone8-MCP > Open MCP server) and press Start.`;
+  `Open ${APP_NAME}, then use the plugin menu (Plugins > Jay's iClone MCP > Open MCP server) and press Start.`;
 
 function send(message) {
   process.stdout.write(JSON.stringify(message) + "\n");
@@ -91,7 +91,7 @@ async function handle(message) {
       result: {
         protocolVersion: message.params?.protocolVersion || "2024-11-05",
         capabilities: { tools: { listChanged: true } },
-        serverInfo: { name: SERVER_NAME, version: "1.0.0" },
+        serverInfo: { name: SERVER_NAME, title: "Jay's iClone MCP", version: "0.2.0" },
         instructions: `Controls ${APP_NAME} through its Python API. If a tool reports the server is unreachable, ask the user to start it in ${APP_NAME}.`,
       },
     });

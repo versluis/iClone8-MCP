@@ -1,4 +1,4 @@
-# mc-iclone8-mcp
+# jays-iclone-mcp
 
 [English](README.md)
 
@@ -19,11 +19,11 @@ thread principal d’iClone avant leur exécution.
 1. Copier le dossier de ce dépôt dans :
 
    ```text
-   <iClone 8>\Bin64\OpenPlugin\mc-iclone8-mcp
+   <iClone 8>\Bin64\OpenPlugin\jays-iclone-mcp
    ```
 
 2. Lancer iClone 8 et charger le plugin.
-3. Ouvrir **Plugins → mc-iclone8-mcp → Ouvrir le serveur MCP**.
+3. Ouvrir **Plugins → jays-iclone-mcp → Ouvrir le serveur MCP**.
 4. Cliquer sur **Démarrer**. Le statut doit indiquer
    `http://127.0.0.1:8766/mcp`.
 
@@ -35,7 +35,7 @@ des applications exécutées sur le même ordinateur qu’iClone.
 Garder iClone ouvert et démarrer le serveur, puis exécuter :
 
 ```powershell
-codex mcp add mc-iclone8-mcp --url http://127.0.0.1:8766/mcp
+codex mcp add jays-iclone-mcp --url http://127.0.0.1:8766/mcp
 ```
 
 Redémarrer Codex, ou ouvrir une nouvelle tâche, puis vérifier :
@@ -48,7 +48,7 @@ Autre possibilité : ajouter ceci à `%USERPROFILE%\.codex\config.toml` (ou au
 fichier `.codex\config.toml` du projet) :
 
 ```toml
-[mcp_servers.mc-iclone8-mcp]
+[mcp_servers.jays-iclone-mcp]
 url = "http://127.0.0.1:8766/mcp"
 startup_timeout_sec = 15
 tool_timeout_sec = 60
@@ -74,7 +74,7 @@ et VS Code sont disponibles en [français](docs/agent-configs.fr.md) et en
 4. Remplacer le contenu du dossier plugin existant :
 
    ```text
-   <iClone 8>\Bin64\OpenPlugin\mc-iclone8-mcp
+   <iClone 8>\Bin64\OpenPlugin\jays-iclone-mcp
    ```
 
    Ne pas mélanger d’anciens fichiers `tools` avec la nouvelle version.

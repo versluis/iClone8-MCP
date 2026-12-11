@@ -27,3 +27,28 @@ def find_by_name(name):
         if obj is not None:
             return obj
     raise ValueError("Object not found: %s" % name)
+
+
+def find_all_objects():
+    """Every searchable scene object, de-duplicated.
+
+    EObjectType_Object does not act as an "all objects" filter in iClone 8.77,
+    so collect each concrete type instead. Light subtypes overlap with
+    EObjectType_Light, hence the de-duplication by ID.
+    """
+    seen, result = set(), []
+    for object_type in _SEARCH_TYPES:
+        for obj in RLPy.RScene.FindObjects(object_type) or []:
+            object_id = obj.GetID()
+            if object_id not in seen:
+                seen.add(object_id)
+                result.append(obj)
+    return result
+
+
+def type_name(obj):
+    value = obj.GetType()
+    for attribute in dir(RLPy):
+        if attribute.startswith("EObjectType_") and getattr(RLPy, attribute) == value:
+            return attribute[len("EObjectType_"):].lower()
+    return str(value)

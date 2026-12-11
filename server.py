@@ -4,7 +4,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 
 class _RequestHandler(BaseHTTPRequestHandler):
-    server_version = "mc-iclone8-mcp/0.1"
+    server_version = "jays-iclone-mcp/0.2"
 
     def log_message(self, *_args):
         return
@@ -21,7 +21,7 @@ class _RequestHandler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         if self.path == "/health":
-            payload = {"status": "ok", "server": "mc-iclone8-mcp", "api": "iClone 8 RLPy"}
+            payload = {"status": "ok", "server": "jays-iclone-mcp", "api": "iClone 8 RLPy"}
             self.send_response(200)
             self._cors()
             self.send_header("Content-Type", "application/json")
@@ -81,7 +81,7 @@ class MCPServer:
         self.httpd = ThreadingHTTPServer((self.host, self.port), _RequestHandler)
         self.httpd.mcp_handler = self.handler
         self.running = True
-        self.thread = threading.Thread(target=self.httpd.serve_forever, name="mc-iclone8-mcp", daemon=True)
+        self.thread = threading.Thread(target=self.httpd.serve_forever, name="jays-iclone-mcp", daemon=True)
         self.thread.start()
         return "http://%s:%d/mcp" % (self.host, self.port)
 

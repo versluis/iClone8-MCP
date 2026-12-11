@@ -1,7 +1,7 @@
 import RLPy
 
 from tools.objects import find_by_name
-from tools.common import current_time, require_success
+from tools.common import current_time, euler_to_quaternion, require_success
 
 
 def _find(name=None):
@@ -82,11 +82,7 @@ def set_camera_transform(args):
         value = args["position"]
         position = RLPy.RVector3(value.get("x", position.x), value.get("y", position.y), value.get("z", position.z))
     if "rotation_degrees" in args:
-        import math
-        value = args["rotation_degrees"]
-        matrix = RLPy.RMatrix3().FromEulerAngle(RLPy.EEulerOrder_XYZ, math.radians(value.get("x", 0)), math.radians(value.get("y", 0)), math.radians(value.get("z", 0)))
-        rotation = RLPy.RQuaternion()
-        rotation.FromRotationMatrix(matrix)
+        rotation = euler_to_quaternion(args["rotation_degrees"])
     result = control.SetValue(RLPy.RGlobal.GetTime(), RLPy.RTransform(scale, rotation, position))
     camera.Update()
     if result != RLPy.RStatus.Success:

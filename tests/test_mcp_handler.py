@@ -29,7 +29,7 @@ class TestMCPHandler(unittest.TestCase):
         self.assertEqual(response["id"], 7)
 
     def test_initialize(self):
-        self.assertEqual(self.call("initialize")["result"]["serverInfo"]["name"], "mc-iclone8-mcp")
+        self.assertEqual(self.call("initialize")["result"]["serverInfo"]["name"], "jays-iclone-mcp")
 
     def test_list_tools(self):
         self.assertEqual(self.call("tools/list")["result"]["tools"][0]["name"], "hello")

@@ -1,4 +1,8 @@
-# mc-iclone8-mcp
+# Jay's iClone MCP
+
+A fork of [gorbabor/mc-iclone8-mcp](https://github.com/gorbabor/mc-iclone8-mcp)
+maintained at [versluis/iClone8-MCP](https://github.com/versluis/iClone8-MCP).
+See [CHANGELOG.md](CHANGELOG.md) for what differs from the original.
 
 [Français](README.fr.md)
 
@@ -18,11 +22,11 @@ back to iClone's main thread before they run.
 1. Copy this repository folder to:
 
    ```text
-   <iClone 8>\Bin64\OpenPlugin\mc-iclone8-mcp
+   <iClone 8>\Bin64\OpenPlugin\iClone8-MCP
    ```
 
 2. Start iClone 8 and load the plugin.
-3. The server starts automatically. To check it, open **Plugins → iClone8-MCP → Open MCP server**;
+3. The server starts automatically. To check it, open **Plugins → Jay's iClone MCP → Open MCP server**;
    the status must show `http://127.0.0.1:8766/mcp`. **Start**/**Stop** control it manually.
 
 The server deliberately binds to `127.0.0.1`: it is intended for the computer
@@ -57,7 +61,7 @@ window does not stop the server; use **Stop**. After changing tools, run
 Keep iClone open and start the server first. Then run:
 
 ```powershell
-codex mcp add mc-iclone8-mcp --url http://127.0.0.1:8766/mcp
+codex mcp add jays-iclone-mcp --url http://127.0.0.1:8766/mcp
 ```
 
 Restart Codex (or start a new task) after adding it. Confirm the configuration
@@ -71,7 +75,7 @@ Alternatively, add the following to `%USERPROFILE%\.codex\config.toml` (or to
 the project’s `.codex\config.toml`):
 
 ```toml
-[mcp_servers.mc-iclone8-mcp]
+[mcp_servers.jays-iclone-mcp]
 url = "http://127.0.0.1:8766/mcp"
 startup_timeout_sec = 15
 tool_timeout_sec = 60
@@ -97,11 +101,11 @@ and [`docs/agent-configs.fr.md`](docs/agent-configs.fr.md).
 
 1. Stop the MCP server with iClone’s **Stop** button.
 2. Close or reload the iClone plugin if required by the installed build.
-3. Download the new version from the [latest GitHub release](https://github.com/gorbabor/mc-iclone8-mcp/releases).
+3. Download the new version from the [latest version](https://github.com/versluis/iClone8-MCP) (or `git pull` in your clone).
 4. Replace the complete plugin folder:
 
    ```text
-   <iClone 8>\Bin64\OpenPlugin\mc-iclone8-mcp
+   <iClone 8>\Bin64\OpenPlugin\iClone8-MCP
    ```
 
    Do not mix old files from `tools` with the new release.

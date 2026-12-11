@@ -1,6 +1,7 @@
 import os
 
 import RLPy
+from tools.objects import find_all_objects
 
 from tools.objects import find_by_name
 
@@ -70,7 +71,7 @@ def get_project_info(_args):
     fps = RLPy.RGlobal.GetFps()
     end = RLPy.RGlobal.GetEndTime()
     end_frame = fps.GetFrameIndex(end)
-    return {"fps": fps.ToFloat(), "end_frame": end_frame, "object_count": len(RLPy.RScene.FindObjects(RLPy.EObjectType_Object))}
+    return {"fps": fps.ToFloat(), "end_frame": end_frame, "object_count": len(find_all_objects())}
 
 
 def load_motion(args):
