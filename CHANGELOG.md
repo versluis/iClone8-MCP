@@ -3,6 +3,21 @@
 Fork of [gorbabor/mc-iclone8-mcp](https://github.com/gorbabor/mc-iclone8-mcp).
 Tested against iClone 8.77.5927 (Python API 0.8.4) on Windows.
 
+## 0.3.0 — 2026-12-11
+
+### Added
+- Live Link Transfer tools (`tools/livelink.py`), driving Reallusion's iClone
+  Unreal Live Link plugin through its own API object (`livelinkkit.live_link_api`):
+  `get_livelink_status`, `livelink_set_transfer_items`,
+  `livelink_set_transfer_options`, `livelink_set_target`, `livelink_transfer`
+  (needs `confirm: true`) and a restricted `livelink_call`.
+- Tool modules are discovered automatically from `tools/`, so a new tool file
+  only needs Stop -> Start in the plugin window.
+
+### Verified
+- First character transfer to Unreal 5.8 started from MCP (HD Ariana, iClone
+  8.77). The transfer does not need an active Live Link connection.
+
 ## 0.2.0 — 2026-12-11
 
 First release of the fork.

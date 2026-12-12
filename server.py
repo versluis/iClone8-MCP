@@ -4,7 +4,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 
 class _RequestHandler(BaseHTTPRequestHandler):
-    server_version = "jays-iclone-mcp/0.2"
+    server_version = "jays-iclone-mcp/0.3"
 
     def log_message(self, *_args):
         return

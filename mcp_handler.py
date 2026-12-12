@@ -15,7 +15,7 @@ class MCPHandler:
             if "id" not in request:
                 return None
             if method == "initialize":
-                result = {"protocolVersion": "2024-11-05", "capabilities": {"tools": {}}, "serverInfo": {"name": "jays-iclone-mcp", "title": "Jay's iClone MCP", "version": "0.2.0"}}
+                result = {"protocolVersion": "2024-11-05", "capabilities": {"tools": {}}, "serverInfo": {"name": "jays-iclone-mcp", "title": "Jay's iClone MCP", "version": "0.3.0"}}
             elif method == "tools/list":
                 result = {"tools": [{"name": name, "description": meta["description"], "inputSchema": meta["inputSchema"]} for name, meta in self.tools.items()]}
             elif method == "tools/call":

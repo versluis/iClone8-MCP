@@ -549,10 +549,176 @@
   },
   {
    "name": "get_livelink_status",
-   "description": "Read-only: report whether iClone's Unreal Live Link plugin is loaded, whether it is connected, its target engine, IP/port, export settings, and the characters, props, cameras and lights it can link or export.",
+   "description": "Read-only: report whether iClone's Unreal Live Link plugin is loaded and connected, its target engine and IP/port, the Transfer export settings, and the characters, props, cameras and lights it knows (with their ids and which are checked for transfer).",
    "inputSchema": {
     "type": "object",
     "properties": {}
+   }
+  },
+  {
+   "name": "livelink_call",
+   "description": "Call a method of the Live Link plugin's API directly (see 'methods' in get_livelink_status). For probing and for settings without a dedicated tool. Methods that open dialogs, and export_asset, are blocked; use livelink_transfer to transfer.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "method": {
+      "type": "string"
+     },
+     "args": {
+      "type": "array",
+      "description": "Positional arguments, in the method's order"
+     }
+    },
+    "required": [
+     "method"
+    ]
+   }
+  },
+  {
+   "name": "livelink_set_transfer_items",
+   "description": "Check or uncheck characters, props, cameras or lights for the Live Link Transfer tab, by name or Live Link id. exclusive: true unchecks everything else of that kind first.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "kind": {
+      "type": "string",
+      "enum": [
+       "character",
+       "prop",
+       "camera",
+       "light"
+      ]
+     },
+     "items": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "checked": {
+      "type": "boolean"
+     },
+     "exclusive": {
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "kind",
+     "items"
+    ]
+   }
+  },
+  {
+   "name": "livelink_set_transfer_options",
+   "description": "Set Live Link Transfer export options. Only the options given are changed. ue_bone_structure maps a character name or id to an Unreal bone generation.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "embed_textures": {
+      "type": "boolean"
+     },
+     "delete_unused_morphs": {
+      "type": "boolean"
+     },
+     "delete_hidden_mesh": {
+      "type": "boolean"
+     },
+     "subdivision_mesh": {
+      "type": "boolean"
+     },
+     "ignore_morph_targets": {
+      "type": "boolean"
+     },
+     "max_image_size": {
+      "type": "integer"
+     },
+     "texture_format": {
+      "type": "string"
+     },
+     "place_assets_in_scene": {
+      "type": [
+       "boolean",
+       "string"
+      ]
+     },
+     "include_motion": {
+      "type": "boolean"
+     },
+     "motion_only": {
+      "type": "boolean"
+     },
+     "current_frame_only": {
+      "type": "boolean"
+     },
+     "motion_range": {
+      "type": "array",
+      "items": {
+       "type": "integer"
+      },
+      "minItems": 2,
+      "maxItems": 2
+     },
+     "motion_fps": {
+      "type": "integer"
+     },
+     "import_fbx_by_ue_editor": {
+      "type": "boolean"
+     },
+     "composite_motion_to_sequence": {
+      "type": "boolean"
+     },
+     "embed_timecode": {
+      "type": "boolean"
+     },
+     "ue_bone_structure": {
+      "type": "object",
+      "additionalProperties": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  },
+  {
+   "name": "livelink_set_target",
+   "description": "Choose the Live Link target engine (e.g. Unreal), set its IP and port, and connect or disconnect. Returns the engine list, IP/port and connection state.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "engine": {
+      "type": "string"
+     },
+     "ip": {
+      "type": "string"
+     },
+     "port": {
+      "type": "integer"
+     },
+     "connect": {
+      "type": "boolean"
+     },
+     "disconnect": {
+      "type": "boolean"
+     }
+    }
+   }
+  },
+  {
+   "name": "livelink_transfer",
+   "description": "Run the Live Link Transfer for the checked items (same as the Transfer button). Writes assets into the connected Unreal project, so it needs confirm: true after the user agrees. Requires a connection unless allow_disconnected is true.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "confirm": {
+      "type": "boolean"
+     },
+     "allow_disconnected": {
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "confirm"
+    ]
    }
   },
   {
